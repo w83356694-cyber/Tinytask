@@ -1,3 +1,4 @@
+
 name: Build APK
 on: [push, workflow_dispatch]
 jobs:
@@ -5,12 +6,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v3
-    - name: Fix Folder and Move File
-      run: |
-        mkdir -p .github/workflows
-        if [ -f "github/workflows/build.yml" ]; then mv github/workflows/build.yml .github/workflows/build.yml; fi
-        if [ -f "github/build.yml" ]; then mv github/build.yml .github/workflows/build.yml; fi
-        
     - name: Create App Files
       run: |
         mkdir -p app/src/main/java/com/example/macro
